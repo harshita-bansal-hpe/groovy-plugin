@@ -3,6 +3,8 @@ package com.example.hellogroovy
 import com.morpheusdata.core.Plugin
 
 // NEW: Interface implementation to show contracts and design patterns
+
+
 interface PluginFeatures {
     void displayWelcome()
     List<String> getAvailableFeatures()
@@ -347,6 +349,75 @@ class HelloGroovyPlugin extends Plugin implements PluginFeatures {
         println "Available features: ${getAvailableFeatures()}"
     }
 
+    /**
+     * Demonstrate all the advanced Groovy features 
+     Done for learning git and github only 
+     */
+    void showAdvancedFeatures() {
+        println "\n🚀 === ADVANCED GROOVY FEATURES DEMO ==="
+        
+        // 1. Interface implementation demo
+        displayWelcome()
+        
+        // 2. Property validation demo
+        println "\n--- Property Validation Demo ---"
+        println "Current max features: ${getMaxFeatures()}"
+        println "Testing property validation:"
+        setMaxFeatures(15)  // Valid
+        setMaxFeatures(100) // Invalid - will show error
+        
+        // 3. Constructor tracking demo
+        println "\n--- Constructor Tracking Demo ---"
+        println "This is plugin instance #${instanceCount}"
+        println "Created at: ${creationTime}"
+        println "Debug mode: ${debugMode ? 'ON' : 'OFF'}"
+        
+        // 4. Explicit return types demo
+        println "\n--- Explicit Return Types Demo ---"
+        Map<String, Object> stats = getPluginStatistics()
+        println "Plugin Statistics (Map<String, Object>):"
+        stats.each { key, value ->
+            println "  📊 ${key}: ${value}"
+        }
+        
+        Boolean isValid = isConfigurationValid()
+        println "Configuration valid (Boolean): ${isValid}"
+        
+        String uptime = getFormattedUptime()
+        println "Plugin uptime (String): ${uptime}"
+        
+        // Test interface methods
+        println "\nTesting interface methods:"
+        println "Feature 'Say Hello' enabled: ${isFeatureEnabled('Say Hello')}"
+        println "Available features: ${getAvailableFeatures()}"
+        
+        // ADD THIS LINE HERE:
+        demonstrateSafeNavigation()
+    }
+    // ADD THE NEW METHOD HERE (after showAdvancedFeatures, before onDestroy):
+    /**
+     * NEW: Demonstrate safe navigation and elvis operator
+     */
+    void demonstrateSafeNavigation() {
+        println "\n--- Safe Navigation & Elvis Operator Demo ---"
+        
+        // Safe navigation operator (?.)
+        String nullString = null
+        println "Safe length of null: ${nullString?.length()}"  // Won't crash!
+        
+        // Elvis operator (?:)
+        String name = nullString ?: "Default Name"
+        println "Name with elvis operator: ${name}"
+        
+        // Method chaining example
+        def result = (1..10)
+            .findAll { it % 2 == 0 }    // Find evens
+            .collect { it * it }         // Square them
+            .sum()                       // Sum
+        
+        println "Chained result: ${result}"
+    }
+    
     // This method runs when the plugin stops
     @Override
     void onDestroy() {
