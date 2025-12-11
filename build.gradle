@@ -1,0 +1,66 @@
+// Simple build file for my first Groovy plugin
+// Easy to understand for beginners
+
+plugins {
+    id 'groovy'  // I'm using Groovy language
+    id 'java-library'  // Making a library
+}
+
+// Basic project information
+group = 'com.example'
+version = '1.0.0'
+description = "My first Morpheus plugin using Groovy"
+
+// Java version to use
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(11)
+    }
+}
+
+// Where to download libraries from
+repositories {
+    mavenCentral()  // Main library store
+    maven {
+        name = 'morpheus'
+        url = 'https://nexus.morpheusdata.com/repository/public/'
+    }
+}
+
+// Libraries my plugin needs
+dependencies {
+    // Morpheus SDK - needed to make Morpheus plugins
+    compileOnly 'com.morpheusdata:morpheus-plugin-api:0.15.3'
+    
+    // Groovy language
+    implementation 'org.apache.groovy:groovy-all:4.0.15'
+    
+    // For testing
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// How to package my plugin
+jar {
+    manifest {
+        attributes(
+            'Plugin-Class': 'com.example.hellogroovy.HelloGroovyPlugin',
+            'Plugin-Version': version,
+            'Morpheus-Name': 'Hello Groovy Plugin'
+        )
+    }
+    
+    // Handle duplicate files
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// Simple task to show what I'm building
+task showInfo {
+    doLast {
+        println "Building: ${project.name}"
+        println "Version: ${project.version}"
+        println "This is my first Groovy plugin!"
+    }
+}
+
+// Run showInfo before building
+build.dependsOn showInfo

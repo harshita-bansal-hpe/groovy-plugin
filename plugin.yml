@@ -1,0 +1,37 @@
+# My First Morpheus Plugin Configuration
+# Simple and easy to understand
+
+# Basic information about my plugin
+code: hello-groovy-plugin
+name: Hello Groovy Plugin
+shortName: HelloGroovy
+description: My first plugin that says hello using Groovy language
+author: Harshita Bansal
+website: https://example.com
+
+# Plugin version
+version: 1.0.0
+minMorpheusVersion: 6.0.0
+
+# What type of plugin this is
+category: utility
+labels:
+  - groovy
+  - beginner
+  - hello
+
+# Main class that contains my plugin code
+className: com.example.hellogroovy.HelloGroovyPlugin
+
+# What permissions my plugin needs
+permissions:
+  - "morpheus:read"
+
+# Simple settings users can change
+optionTypes:
+  - name: greeting.message
+    displayName: Greeting Message
+    description: What message to show
+    type: text
+    defaultValue: Hello from Groovy
+    required: false

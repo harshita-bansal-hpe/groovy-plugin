@@ -1,0 +1,30 @@
+# Gradle build files
+.gradle/
+build/
+out/
+*.log
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Compiled files
+*.class
+*.jar
+!gradle-wrapper.jar
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# Personal notes
+notes/
+TODO.txt
